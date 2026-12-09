@@ -1,0 +1,7 @@
+node_modules/
+*.csv
+*.xlsx
+.clasprc.json
+backend/.clasp.json
+data-export/
+test-results/
