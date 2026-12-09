@@ -1,0 +1,14 @@
+#printArea { display: none; }
+#printArea.show { display: block; position: fixed; left: -10000px; top: 0; }
+.sheet { position: relative; width: 841.89pt; height: 595.28pt; background: url(../assets/form-a4.png) 0 0 / 100% 100% no-repeat; overflow: hidden; }
+.sheet .pt { position: absolute; font-family: Sarabun, Loma, sans-serif; font-weight: 600; color: #0b2a8a; white-space: nowrap; line-height: 1; }
+.sheet .ptick { position: absolute; font-family: 'DejaVu Sans', Arial, sans-serif; font-weight: 700; font-size: 10pt; color: #0b2a8a; line-height: 1; }
+.sheet .psig { position: absolute; object-fit: contain; }
+@page { size: A4 landscape; margin: 0; }
+@media print {
+  html, body { margin: 0 !important; padding: 0 !important; background: #fff !important; }
+  body > *:not(#printArea) { display: none !important; }
+  #printArea, #printArea.show { display: block !important; position: static !important; }
+  .sheet { page-break-after: always; break-after: page; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .sheet:last-child { page-break-after: auto; break-after: auto; }
+}
