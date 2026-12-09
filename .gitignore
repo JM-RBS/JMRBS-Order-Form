@@ -5,3 +5,4 @@ node_modules/
 backend/.clasp.json
 data-export/
 test-results/
+backend/*.gs

@@ -27,7 +27,7 @@ PIN ทดลอง: Apple 1111 · Vivo 2222 · Samsung 3333 · Infinix 4444 · 
 
 1. **สร้าง Google Sheet** ใหม่ ตั้งชื่อเช่น `JMB Order 1480`
 2. เมนู **ส่วนขยาย → Apps Script** แล้วสร้างไฟล์ให้ตรงกับในโฟลเดอร์ `backend/`
-   - `Code.gs`, `Setup.gs`, `Shared.gs`, `Seed.gs` — คัดลอกเนื้อหาไปวาง
+   - `Code.gs`, `Setup.gs`, `Shared.gs`, `Seed.gs` — คัดลอกเนื้อหาไปวาง (ไฟล์ .gs ไม่ได้เก็บใน git — ใช้ไฟล์ที่ได้รับแยก หรือรัน `npm run sync` เพื่อสร้าง `Shared.gs` + `Seed.gs` ใหม่)
    - `appsscript.json` — เปิดที่ ⚙️ การตั้งค่าโปรเจ็กต์ → ติ๊ก "แสดงไฟล์ appsscript.json" แล้ววางทับ
    - (หรือใช้ `clasp` ดู `backend/.clasp.json.example`)
 3. เลือกฟังก์ชัน **`setupSheets`** → กด ▶ เรียกใช้ → อนุญาตสิทธิ์ ระบบจะสร้างแท็บ Orders, Signatures, Promoters, Sales, Insurance, GiftSets, Settings พร้อมข้อมูลประกัน/ของแถม และสุ่ม PIN เคาน์เตอร์ไว้ในแท็บ **Settings**
