@@ -18,10 +18,15 @@ export async function api(action, body = {}) {
     try {
       const r = await fetch(URL_, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(req), redirect: 'follow' });
       if (!r.ok) throw new Error('HTTP ' + r.status);
-      return await r.json();
+      const text = await r.text();
+      try { return JSON.parse(text); } catch {
+        // Apps Script answered with an HTML page: script error, or the deployment is not open to "Anyone".
+        const title = (text.match(/<title>([^<]*)/i) || [])[1] || text.replace(/<[^>]+>/g, ' ').trim().slice(0, 120);
+        return { ok: false, error: 'หลังบ้านตอบกลับไม่ถูกต้อง: ' + title, code: 'BAD_RESPONSE' };
+      }
     } catch (e) { lastErr = e; await new Promise(r => setTimeout(r, 600)); }
   }
-  return { ok: false, error: 'เชื่อมต่อไม่ได้ กรุณาตรวจอินเทอร์เน็ต', code: 'NETWORK', detail: String(lastErr) };
+  return { ok: false, error: navigator.onLine === false ? 'ไม่มีอินเทอร์เน็ต' : 'เชื่อมต่อหลังบ้านไม่ได้ (ตรวจว่า Deploy เว็บแอปตั้ง "ผู้มีสิทธิ์เข้าถึง: ทุกคน")', code: 'NETWORK', detail: String(lastErr) };
 }
 
 /** Config (sales, insurance, gifts…), cached so screens draw instantly. */
